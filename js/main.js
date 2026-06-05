@@ -14,27 +14,33 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ── 2b. MOBILE NAVIGATION MENU TOGGLE ── */
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
-  const hamburgerLine1 = document.getElementById("hamburger-line-1");
-  const hamburgerLine2 = document.getElementById("hamburger-line-2");
-  const hamburgerLine3 = document.getElementById("hamburger-line-3");
+  const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
+  const mobileMenuClose = document.getElementById("mobile-menu-close");
+  const mobileLinks = document.querySelectorAll(".mobile-link");
+
+  function openMobileMenu() {
+    mobileMenu.classList.remove("-translate-x-full");
+    mobileMenuOverlay.classList.remove("hidden");
+    // Small delay to allow display:block to apply before opacity transition
+    setTimeout(() => mobileMenuOverlay.classList.remove("opacity-0"), 10);
+  }
+
+  function closeMobileMenu() {
+    mobileMenu.classList.add("-translate-x-full");
+    mobileMenuOverlay.classList.add("opacity-0");
+    setTimeout(() => mobileMenuOverlay.classList.add("hidden"), 300);
+  }
 
   if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-      const isOpen = !mobileMenu.classList.contains("hidden");
-
-      if (isOpen) {
-        // Transform to "X"
-        hamburgerLine1.style.transform = "translateY(5px) rotate(45deg)";
-        hamburgerLine2.style.opacity = "0";
-        hamburgerLine3.style.transform = "translateY(-5px) rotate(-45deg)";
-      } else {
-        // Reset to Hamburger
-        hamburgerLine1.style.transform = "none";
-        hamburgerLine2.style.opacity = "1";
-        hamburgerLine3.style.transform = "none";
-      }
-    });
+    mobileMenuBtn.addEventListener("click", openMobileMenu);
+  }
+  
+  if (mobileMenuClose) {
+    mobileMenuClose.addEventListener("click", closeMobileMenu);
+  }
+  
+  if (mobileMenuOverlay) {
+    mobileMenuOverlay.addEventListener("click", closeMobileMenu);
   }
 
   /* ── 2c. SMOOTH SCROLL INTERCEPT FOR ANCHOR LINKS ── */
@@ -48,12 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
         e.preventDefault();
 
         // Close mobile menu if it is open
-        if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
-          mobileMenu.classList.add("hidden");
-          hamburgerLine1.style.transform = "none";
-          hamburgerLine2.style.opacity = "1";
-          hamburgerLine3.style.transform = "none";
-        }
+        closeMobileMenu();
 
         lenis.scrollTo(targetEl, {
           offset: -80, // Offset for sticky navbar
