@@ -1,0 +1,266 @@
+body {
+  background-color: #fdfbf7;
+  color: #1f2937;
+}
+
+/* ── Retro Checkerboard (subtle light) ── */
+.bg-checkered {
+  background-color: #f9f9f9;
+  background-image:
+    linear-gradient(45deg, #ebebeb 25%, transparent 25%),
+    linear-gradient(-45deg, #ebebeb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ebebeb 75%),
+    linear-gradient(-45deg, transparent 75%, #ebebeb 75%);
+  background-size: 32px 32px;
+  background-position:
+    0 0,
+    0 16px,
+    16px -16px,
+    -16px 0;
+}
+
+/* ── Noise / Grain texture overlay ── */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Infinite Marquee ── */
+.marquee-track {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-inner {
+  display: flex;
+  animation: marquee-scroll 18s linear infinite;
+}
+.marquee-inner span {
+  padding: 0 2rem;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.25);
+}
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Gallery image hover ── */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-item img {
+  transition: transform 0.5s ease;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.gallery-item .gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  transition: opacity 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 0;
+}
+
+/* ── Menu card lift hover ── */
+.menu-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Neon pulse on primary CTA button ── */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 6px #ff3333,
+      0 0 12px #ff3333;
+  }
+  50% {
+    box-shadow:
+      0 0 16px #ff3333,
+      0 0 32px #ff3333,
+      0 0 48px #d9232a;
+  }
+}
+.btn-neon-pulse {
+  animation: neon-pulse 2.4s ease-in-out infinite;
+}
+
+/* ── Hero parallax bg ── */
+#hero-bg-parallax {
+  position: absolute;
+  inset: -15%;
+  background-image: url("../images/677102545_1408641111291509_5670740485816359538_n.jpg");
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+/* ── H1 word-reveal ── */
+.hero-line-wrap {
+  overflow: hidden;
+  display: block;
+}
+.hero-line-inner {
+  display: block;
+  /* No CSS transform — GSAP controls this via gsap.set() */
+}
+
+/* ── GSAP scroll-in base state ── */
+.gsap-fade-up {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* ── CSS Columns Masonry Gallery ── */
+.masonry-gallery {
+  columns: 1;
+  column-gap: 1rem;
+}
+@media (min-width: 640px) {
+  .masonry-gallery {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry-gallery {
+    columns: 3;
+  }
+}
+@media (min-width: 1280px) {
+  .masonry-gallery {
+    columns: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  display: block;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.45s ease;
+  border-radius: 1rem;
+}
+.masonry-item:hover img {
+  transform: scale(1.04);
+}
+.masonry-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0) 60%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1rem;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.masonry-item:hover .masonry-overlay {
+  opacity: 1;
+}
+.masonry-overlay span {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(217, 35, 42, 0.85);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+}
+
+/* Custom Swiper pagination */
+.swiper-pagination-bullet {
+  background-color: #d9232a;
+  opacity: 0.5;
+}
+.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* ── Section tag label ── */
+.section-tag {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  margin-bottom: 1.25rem;
+  opacity: 0.75;
+}
+
+/* ── About feature card hover ── */
+.feature-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: default;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+.feature-card:hover .feature-icon {
+  transform: scale(1.25) rotate(-6deg);
+}
+.feature-icon {
+  display: inline-block;
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  transition: transform 0.35s ease;
+  transform-origin: center;
+}

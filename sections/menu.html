@@ -1,0 +1,364 @@
+<!-- SECTION 4: MENU HIGHLIGHTS -->
+<section
+  id="menu"
+  class="py-24 px-6 bg-retroCream border-t border-gray-200 overflow-hidden gsap-fade-up"
+>
+  <div class="container mx-auto">
+    <div
+      class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+    >
+      <div>
+        <span class="section-tag text-retroRed">Menu nổi bật</span>
+        <h2
+          class="font-heading text-4xl md:text-5xl font-bold !leading-normal uppercase text-retroRed mb-4"
+        >
+          Thực Đơn Nổi Bật
+        </h2>
+        <p class="font-sans text-gray-600 text-lg">
+          Hương vị nguyên bản, chuẩn gu Mỹ.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button
+          class="swiper-button-prev-custom w-12 h-12 rounded-full bg-white border-2 border-retroBlue text-retroBlue flex items-center justify-center hover:bg-retroBlue hover:text-white transition-colors"
+        >
+          &larr;
+        </button>
+        <button
+          class="swiper-button-next-custom w-12 h-12 rounded-full bg-white border-2 border-retroBlue text-retroBlue flex items-center justify-center hover:bg-retroBlue hover:text-white transition-colors"
+        >
+          &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Swiper Carousel -->
+    <div class="swiper menuSwiper cursor-grab">
+      <div class="swiper-wrapper">
+        <!-- 1. Big Daddy Burger -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"
+                alt="Big Daddy Burger"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-retroRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Burger</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Big Daddy Burger
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Burger 2 miếng bò Mỹ nướng vàng, phô mai Cheddar tan chảy, sốt
+              đặc biệt của nhà.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >129.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 2. Daddy Cool Burger -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=600&q=80"
+                alt="Daddy Cool Burger"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-retroRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Best Seller</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Daddy Cool Burger
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Super Burger double layer + Bacon giòn + Phô mai tan chảy +
+              Trứng ốp la đúng điệu.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >159.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 3. Truffle Mushroom Steak -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80"
+                alt="Truffle Mushroom Steak"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Steak</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Truffle Mushroom Steak
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Steak bò nướng chuẩn nhiệt, phủ sốt nấm truffle thơm nức —
+              đẳng cấp diner Mỹ.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >289.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 4. Black Pepper Steak -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80"
+                alt="Black Pepper Steak"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Steak</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Black Pepper Steak
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Steak bò sốt tiêu đen đậm đà, kèm khoai tây chiên vàng giòn
+              chuẩn kiểu Mỹ.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >279.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 5. Daddy Fries -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600&q=80"
+                alt="Daddy Fries"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Fried</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Daddy Fries
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Khoai tây chiên Daddy — giòn rụm, dày dặn, thứ ăn vặt không
+              thể thiếu.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >79.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 6. Bolognese -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80"
+                alt="Bolognese"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Pasta</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Bolognese
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Mì Ý sốt bò bằm đậm đà, comfort food phong cách diner Mỹ chính
+              gốc.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >99.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 7. Carbonara -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&q=80"
+                alt="Carbonara"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Pasta</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Carbonara
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Mì Ý thịt xông khói, sốt kem trứng béo ngậy — comfort food
+              đỉnh của chóp.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >99.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 8. Shrimp Cajun Steak -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&q=80"
+                alt="Shrimp Cajun Steak"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-retroRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Steak</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Shrimp Cajun Steak
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Steak tôm nướng Cajun cay nồng, kèm salad tươi và khoai chiên
+              giòn rụm.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >299.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="swiper-pagination mt-8 relative !bottom-0"></div>
+    </div>
+  </div>
+</section>

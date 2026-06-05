@@ -1,0 +1,98 @@
+<section
+  id="hero"
+  class="relative min-h-[calc(100vh-74px)] flex items-center justify-center py-20 px-6 overflow-hidden"
+>
+  <!-- Parallax Background -->
+  <div id="hero-bg-parallax"></div>
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-black/60 z-0"></div>
+
+  <div
+    class="container mx-auto relative z-10 flex flex-col items-center text-center space-y-8"
+  >
+    <!-- Pill Badges -->
+    <div class="flex flex-wrap justify-center gap-3 gsap-fade-up">
+      <span
+        class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-sm text-white border border-white/20 shadow-sm"
+      >
+        American Diner • The Global City
+      </span>
+      <span
+        class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-yellow-400/20 backdrop-blur-sm text-yellow-400 border border-yellow-400/30 shadow-sm"
+      >
+        ★ 5.0/5 Google Maps
+      </span>
+      <span
+        class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-retroRed/20 backdrop-blur-sm text-white border border-retroRed/30 shadow-sm"
+      >
+        10:00 - 22:00
+      </span>
+    </div>
+
+    <!-- Title & Desc with line-reveal markup -->
+    <h1
+      class="font-heading text-4xl md:text-5xl lg:text-7xl font-bold !leading-normal text-white uppercase drop-shadow-xl"
+    >
+      <span class="hero-line-wrap"
+        ><span class="hero-line-inner">Sống Lại Khí Chất Mỹ</span></span
+      >
+      <span class="hero-line-wrap"
+        ><span class="hero-line-inner text-neonRed"
+          >Thập Niên 90</span
+        ></span
+      >
+      <span class="hero-line-wrap"
+        ><span class="hero-line-inner">Giữa Lòng Sài Gòn</span></span
+      >
+    </h1>
+
+    <p
+      id="hero-desc"
+      class="font-sans text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl mx-auto drop-shadow-md"
+      style="opacity: 0; transform: translateY(30px)"
+    >
+      Âm thanh Rock 'n' Roll xé tai. Ánh đèn neon rực rỡ. Những chiếc burger
+      mịng nước và ly milkshake béo ngậy. Nhấn ga bước vào trạm dừng chân
+      của sự tự do và phóng khoáng!
+    </p>
+
+    <!-- Buttons -->
+    <div
+      id="hero-btns"
+      class="flex flex-col sm:flex-row justify-center gap-4 pt-4"
+      style="opacity: 0; transform: translateY(30px)"
+    >
+      <a
+        href="tel:035"
+        class="inline-flex justify-center items-center px-8 py-4 rounded-full bg-retroRed text-white font-semibold text-lg hover:bg-red-700 transition-all hover:scale-105"
+      >
+        Đặt Bàn Ngay
+      </a>
+      <a
+        href="#menu"
+        class="inline-flex justify-center items-center px-8 py-4 rounded-full bg-transparent text-white border-2 border-white font-semibold text-lg hover:bg-white hover:text-darkText transition-all hover:scale-105"
+      >
+        Xem Menu
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Badge (Desktop Only) -->
+  <div
+    class="hidden lg:flex absolute bottom-12 right-12 bg-white/95 backdrop-blur p-4 rounded-3xl shadow-2xl border-2 border-retroRed items-center gap-4 animate-bounce z-20"
+  >
+    <div
+      class="w-16 h-16 bg-retroRed rounded-full flex items-center justify-center text-white font-bold text-xl"
+    >
+      100%
+    </div>
+    <div class="text-left">
+      <p
+        class="font-heading font-bold text-lg text-darkText leading-tight uppercase"
+      >
+        American
+      </p>
+      <p class="font-sans text-sm text-gray-600">Comfort Food</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daddy Cool - 90s Retro American Diner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ['"Oswald"', "sans-serif"],
+              sans: ['"Be Vietnam Pro"', "sans-serif"],
+            },
+            colors: {
+              retroRed: "#d9232a",
+              retroBlue: "#1a4b8c",
+              retroCream: "#fdfbf7",
+              neonRed: "#ff3333",
+              neonBlue: "#3366ff",
+              darkText: "#1f2937",
+            },
+            boxShadow: {
+              "neon-red": '0 0 10px theme("colors.neonRed"), 0 0 20px theme("colors.neonRed")',
+              "neon-blue": '0 0 10px theme("colors.neonBlue"), 0 0 20px theme("colors.neonBlue")',
+              retro: "4px 4px 0px 0px rgba(0,0,0,0.1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="antialiased overflow-x-hidden"><nav
+  class="sticky top-0 z-50 bg-retroCream/95 backdrop-blur shadow-sm border-b-2 border-retroRed py-2 px-6"
+>
+  <div class="container mx-auto flex justify-between items-center">
+    <!-- Logo -->
+    <a href="#" class="flex items-center">
+      <img
+        src="images/daddycool_logo.png"
+        alt="Daddy Cool"
+        class="h-14 w-auto object-contain"
+        loading="lazy"
+      />
+    </a>
+
+    <!-- Desktop Navigation Menu -->
+    <div
+      class="hidden md:flex items-center space-x-8 font-sans font-bold text-darkText"
+    >
+      <a
+        href="#about"
+        class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm"
+        >About Us</a
+      >
+      <a
+        href="#gallery"
+        class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm"
+        >Gallery</a
+      >
+      <a
+        href="#reviews"
+        class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm"
+        >Ratting</a
+      >
+      <a
+        href="#location"
+        class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm"
+        >Location</a
+      >
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <!-- Desktop CTA -->
+      <a
+        href="#menu"
+        class="hidden md:inline-block bg-retroBlue text-white font-sans font-semibold py-2 px-6 rounded-full hover:bg-blue-800 transition-colors"
+      >
+        Xem Menu
+      </a>
+
+      <!-- Hamburger Button for Mobile -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col justify-center items-center w-10 h-10 space-y-1.5 focus:outline-none"
+        aria-label="Toggle menu"
+      >
+        <span
+          class="w-6 h-0.5 bg-darkText transition-all duration-300 origin-center"
+          id="hamburger-line-1"
+        ></span>
+        <span
+          class="w-6 h-0.5 bg-darkText transition-all duration-300"
+          id="hamburger-line-2"
+        ></span>
+        <span
+          class="w-6 h-0.5 bg-darkText transition-all duration-300 origin-center"
+          id="hamburger-line-3"
+        ></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden mt-4 pb-4 flex flex-col space-y-4 font-sans font-bold text-darkText border-t border-gray-100 pt-4"
+  >
+    <a
+      href="#about"
+      class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm block"
+      >About Us</a
+    >
+    <a
+      href="#gallery"
+      class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm block"
+      >Gallery</a
+    >
+    <a
+      href="#reviews"
+      class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm block"
+      >Ratting</a
+    >
+    <a
+      href="#location"
+      class="hover:text-retroRed transition-colors uppercase tracking-wider text-sm block"
+      >Location</a
+    >
+    <a
+      href="#menu"
+      class="bg-retroBlue text-white font-sans font-semibold py-2.5 px-6 rounded-full hover:bg-blue-800 transition-colors text-center block"
+    >
+      Xem Menu
+    </a>
+  </div>
+</nav>
+<section
+  id="hero"
+  class="relative min-h-[calc(100vh-74px)] flex items-center justify-center py-20 px-6 overflow-hidden"
+>
+  <!-- Parallax Background -->
+  <div id="hero-bg-parallax"></div>
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-black/60 z-0"></div>
+
+  <div
+    class="container mx-auto relative z-10 flex flex-col items-center text-center space-y-8"
+  >
+    <!-- Pill Badges -->
+    <div class="flex flex-wrap justify-center gap-3 gsap-fade-up">
+      <span
+        class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-sm text-white border border-white/20 shadow-sm"
+      >
+        American Diner • The Global City
+      </span>
+      <span
+        class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-yellow-400/20 backdrop-blur-sm text-yellow-400 border border-yellow-400/30 shadow-sm"
+      >
+        ★ 5.0/5 Google Maps
+      </span>
+      <span
+        class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-retroRed/20 backdrop-blur-sm text-white border border-retroRed/30 shadow-sm"
+      >
+        10:00 - 22:00
+      </span>
+    </div>
+
+    <!-- Title & Desc with line-reveal markup -->
+    <h1
+      class="font-heading text-4xl md:text-5xl lg:text-7xl font-bold !leading-normal text-white uppercase drop-shadow-xl"
+    >
+      <span class="hero-line-wrap"
+        ><span class="hero-line-inner">Sống Lại Khí Chất Mỹ</span></span
+      >
+      <span class="hero-line-wrap"
+        ><span class="hero-line-inner text-neonRed"
+          >Thập Niên 90</span
+        ></span
+      >
+      <span class="hero-line-wrap"
+        ><span class="hero-line-inner">Giữa Lòng Sài Gòn</span></span
+      >
+    </h1>
+
+    <p
+      id="hero-desc"
+      class="font-sans text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl mx-auto drop-shadow-md"
+      style="opacity: 0; transform: translateY(30px)"
+    >
+      Âm thanh Rock 'n' Roll xé tai. Ánh đèn neon rực rỡ. Những chiếc burger
+      mịng nước và ly milkshake béo ngậy. Nhấn ga bước vào trạm dừng chân
+      của sự tự do và phóng khoáng!
+    </p>
+
+    <!-- Buttons -->
+    <div
+      id="hero-btns"
+      class="flex flex-col sm:flex-row justify-center gap-4 pt-4"
+      style="opacity: 0; transform: translateY(30px)"
+    >
+      <a
+        href="tel:035"
+        class="inline-flex justify-center items-center px-8 py-4 rounded-full bg-retroRed text-white font-semibold text-lg hover:bg-red-700 transition-all hover:scale-105"
+      >
+        Đặt Bàn Ngay
+      </a>
+      <a
+        href="#menu"
+        class="inline-flex justify-center items-center px-8 py-4 rounded-full bg-transparent text-white border-2 border-white font-semibold text-lg hover:bg-white hover:text-darkText transition-all hover:scale-105"
+      >
+        Xem Menu
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Badge (Desktop Only) -->
+  <div
+    class="hidden lg:flex absolute bottom-12 right-12 bg-white/95 backdrop-blur p-4 rounded-3xl shadow-2xl border-2 border-retroRed items-center gap-4 animate-bounce z-20"
+  >
+    <div
+      class="w-16 h-16 bg-retroRed rounded-full flex items-center justify-center text-white font-bold text-xl"
+    >
+      100%
+    </div>
+    <div class="text-left">
+      <p
+        class="font-heading font-bold text-lg text-darkText leading-tight uppercase"
+      >
+        American
+      </p>
+      <p class="font-sans text-sm text-gray-600">Comfort Food</p>
+    </div>
+  </div>
+</section>
+<!-- SECTION 2: ABOUT -->
+<section
+  id="about"
+  class="py-20 px-6 bg-retroRed text-white relative overflow-hidden noise-overlay gsap-fade-up"
+>
+  <!-- Top stripe -->
+  <div class="absolute top-0 left-0 w-full h-4 bg-retroBlue"></div>
+  <!-- Scrolling marquee behind content -->
+  <div
+    class="absolute bottom-6 left-0 w-full marquee-track"
+    aria-hidden="true"
+  >
+    <div class="marquee-inner">
+      <span>DADDY COOL &bull;</span><span>EST. 2026 &bull;</span
+      ><span>THE GLOBAL CITY &bull;</span> <span>ROCK 'N' ROLL &bull;</span
+      ><span>AMERICAN DINER &bull;</span><span>SÀI GÒN &bull;</span>
+      <span>DADDY COOL &bull;</span><span>EST. 2026 &bull;</span
+      ><span>THE GLOBAL CITY &bull;</span> <span>ROCK 'N' ROLL &bull;</span
+      ><span>AMERICAN DINER &bull;</span><span>SÀI GÒN &bull;</span>
+    </div>
+  </div>
+
+  <div class="container mx-auto relative z-10">
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start"
+    >
+      <!-- LEFT: Title -->
+      <div class="md:order-first md:order-none order-first">
+        <span class="section-tag text-white">Giới thiệu quán</span>
+        <h2
+          class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold !leading-normal uppercase tracking-wide"
+        >
+          Không Chỉ Là Đồ Ăn, Đây Là Văn Hóa Dọc Đường Nước Mỹ
+        </h2>
+      </div>
+
+      <!-- RIGHT: Description + 3 feature cards -->
+      <div class="space-y-8">
+        <p
+          class="font-sans text-lg md:text-xl leading-relaxed text-red-50 font-medium"
+        >
+          Tại Daddy Cool tọa lạc ngay The Global City, chúng tôi mang trọn
+          vẹn tinh thần bất cần và phóng khoáng từ xứ cờ hoa về đây. Không
+          cầu kỳ kiểu cách, không quy tắc thượng lưu. Chỉ có nguyên liệu hảo
+          hạng, công thức nướng nguyên bản và một không gian để bạn thực sự
+          "chill" theo cách của riêng mình.
+        </p>
+
+        <!-- 3 Feature Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Card 1: Không Gian -->
+          <div class="feature-card">
+            <span class="feature-icon">🎸</span>
+            <h3
+              class="font-heading text-white font-bold text-base uppercase tracking-wide mb-1"
+            >
+              Không Gian
+            </h3>
+            <p class="font-sans text-red-100 text-sm leading-relaxed">
+              Ánh đèn neon, ghế vinyl đỏ, sàn caro — mỗi góc là một bức ảnh.
+            </p>
+          </div>
+          <!-- Card 2: Đồ Uống -->
+          <div class="feature-card">
+            <span class="feature-icon">🥤</span>
+            <h3
+              class="font-heading text-white font-bold text-base uppercase tracking-wide mb-1"
+            >
+              Đồ Uống
+            </h3>
+            <p class="font-sans text-red-100 text-sm leading-relaxed">
+              Milkshake nguyên bản, root beer lạnh, smoothie xoài nhiệt đới.
+            </p>
+          </div>
+          <!-- Card 3: Giá Tốt -->
+          <div class="feature-card">
+            <span class="feature-icon">💰</span>
+            <h3
+              class="font-heading text-white font-bold text-base uppercase tracking-wide mb-1"
+            >
+              Giá Tốt
+            </h3>
+            <p class="font-sans text-red-100 text-sm leading-relaxed">
+              Combo từ 99k, set gia đình hợp lý — vui đủ kiểu, không đau ví.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 3: GALLERY -->
+<section id="gallery" class="py-24 px-6 bg-white">
+  <div class="container mx-auto">
+    <div class="text-center mb-16">
+      <span class="section-tag text-retroBlue">Gallery thực tế</span>
+      <h2
+        class="font-heading text-4xl md:text-5xl font-bold !leading-normal uppercase text-retroBlue mb-4"
+      >
+        Không Gian Đậm Chất Cinematic
+      </h2>
+      <p class="font-sans text-gray-600 text-lg">
+        Những khoảnh khắc chỉ có tại Daddy Cool Diner.
+      </p>
+    </div>
+
+    <!-- CSS Columns Masonry Gallery + GLightbox -->
+    <div class="masonry-gallery">
+      <a
+        href="images/gallery/629872272_18027142898610085_7777061379730989016_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/629872272_18027142898610085_7777061379730989016_n.jpg"
+          alt="Daddy Cool — Không gian 01"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/639922743_18029709767610085_1146856912864420142_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/639922743_18029709767610085_1146856912864420142_n.jpg"
+          alt="Daddy Cool — Không gian 02"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/649467652_18032755154610085_8895857931883406731_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/649467652_18032755154610085_8895857931883406731_n.jpg"
+          alt="Daddy Cool — Không gian 03"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/650947656_18175681276378629_8705621482458699210_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/650947656_18175681276378629_8705621482458699210_n.jpg"
+          alt="Daddy Cool — Không gian 04"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/652875574_18034945619610085_5641985148571351128_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/652875574_18034945619610085_5641985148571351128_n.jpg"
+          alt="Daddy Cool — Không gian 05"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/653039652_18034946162610085_9131142774328925760_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/653039652_18034946162610085_9131142774328925760_n.jpg"
+          alt="Daddy Cool — Không gian 06"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/656324874_18036767357610085_4053641260220058466_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/656324874_18036767357610085_4053641260220058466_n.jpg"
+          alt="Daddy Cool — Không gian 07"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/670739603_18039969830610085_3370745885099863960_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/670739603_18039969830610085_3370745885099863960_n.jpg"
+          alt="Daddy Cool — Không gian 08"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/671202803_18039271688610085_6224104459287943655_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/671202803_18039271688610085_6224104459287943655_n.jpg"
+          alt="Daddy Cool — Không gian 09"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/705061672_1435009681987985_3534635813137593699_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/705061672_1435009681987985_3534635813137593699_n.jpg"
+          alt="Daddy Cool — Không gian 10"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+
+      <a
+        href="images/gallery/649222683_18032756135610085_4657118843608811521_n.jpg"
+        class="masonry-item glightbox"
+        data-gallery="daddycool"
+        data-description="Daddy Cool Diner"
+      >
+        <img
+          src="images/gallery/649222683_18032756135610085_4657118843608811521_n.jpg"
+          alt="Daddy Cool — Không gian 11"
+          loading="lazy"
+        />
+        <div class="masonry-overlay">
+          <span>🔍 Xem ảnh</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- SECTION 4: MENU HIGHLIGHTS -->
+<section
+  id="menu"
+  class="py-24 px-6 bg-retroCream border-t border-gray-200 overflow-hidden gsap-fade-up"
+>
+  <div class="container mx-auto">
+    <div
+      class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+    >
+      <div>
+        <span class="section-tag text-retroRed">Menu nổi bật</span>
+        <h2
+          class="font-heading text-4xl md:text-5xl font-bold !leading-normal uppercase text-retroRed mb-4"
+        >
+          Thực Đơn Nổi Bật
+        </h2>
+        <p class="font-sans text-gray-600 text-lg">
+          Hương vị nguyên bản, chuẩn gu Mỹ.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button
+          class="swiper-button-prev-custom w-12 h-12 rounded-full bg-white border-2 border-retroBlue text-retroBlue flex items-center justify-center hover:bg-retroBlue hover:text-white transition-colors"
+        >
+          &larr;
+        </button>
+        <button
+          class="swiper-button-next-custom w-12 h-12 rounded-full bg-white border-2 border-retroBlue text-retroBlue flex items-center justify-center hover:bg-retroBlue hover:text-white transition-colors"
+        >
+          &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Swiper Carousel -->
+    <div class="swiper menuSwiper cursor-grab">
+      <div class="swiper-wrapper">
+        <!-- 1. Big Daddy Burger -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"
+                alt="Big Daddy Burger"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-retroRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Burger</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Big Daddy Burger
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Burger 2 miếng bò Mỹ nướng vàng, phô mai Cheddar tan chảy, sốt
+              đặc biệt của nhà.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >129.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 2. Daddy Cool Burger -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=600&q=80"
+                alt="Daddy Cool Burger"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-retroRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Best Seller</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Daddy Cool Burger
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Super Burger double layer + Bacon giòn + Phô mai tan chảy +
+              Trứng ốp la đúng điệu.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >159.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 3. Truffle Mushroom Steak -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80"
+                alt="Truffle Mushroom Steak"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Steak</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Truffle Mushroom Steak
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Steak bò nướng chuẩn nhiệt, phủ sốt nấm truffle thơm nức —
+              đẳng cấp diner Mỹ.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >289.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 4. Black Pepper Steak -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80"
+                alt="Black Pepper Steak"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Steak</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Black Pepper Steak
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Steak bò sốt tiêu đen đậm đà, kèm khoai tây chiên vàng giòn
+              chuẩn kiểu Mỹ.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >279.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 5. Daddy Fries -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600&q=80"
+                alt="Daddy Fries"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Fried</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Daddy Fries
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Khoai tây chiên Daddy — giòn rụm, dày dặn, thứ ăn vặt không
+              thể thiếu.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >79.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 6. Bolognese -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80"
+                alt="Bolognese"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Pasta</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Bolognese
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Mì Ý sốt bò bằm đậm đà, comfort food phong cách diner Mỹ chính
+              gốc.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >99.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 7. Carbonara -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&q=80"
+                alt="Carbonara"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Pasta</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Carbonara
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Mì Ý thịt xông khói, sốt kem trứng béo ngậy — comfort food
+              đỉnh của chóp.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >99.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 8. Shrimp Cajun Steak -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&q=80"
+                alt="Shrimp Cajun Steak"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-retroRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Steak</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Shrimp Cajun Steak
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-6 flex-grow">
+              Steak tôm nướng Cajun cay nồng, kèm salad tươi và khoai chiên
+              giòn rụm.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >299.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 9. Soft Drinks & Soda -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80"
+                alt="Soft Drinks & Soda"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Best Seller</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Soft Drinks &amp; Soda
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-4 flex-grow">
+              Coca-Cola, Sprite, Fanta — 39k. Soda Chanh, Soda Dâu, Soda Táo,
+              Soda Blueberries, Soda Blue Curacao — 49k–55k.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >từ 19.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 10. Milkshake -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80"
+                alt="Milkshake"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Milkshake</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Milkshake
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-4 flex-grow">
+              Vanilla, Chocolate, Strawberry — 79k.
+              Banana — 89k. Oreo — 99k.
+              Kem tươi béo ngậy, chuẩn vị diner Mỹ.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >từ 79.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- 11. Iced Tea -->
+        <div class="swiper-slide">
+          <div
+            class="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 h-full flex flex-col group"
+          >
+            <div
+              class="relative h-56 rounded-2xl overflow-hidden mb-6 bg-gray-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80"
+                alt="Iced Tea"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                >Iced Tea</span
+              >
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold leading-normal text-darkText mb-2"
+            >
+              Iced Tea
+            </h3>
+            <p class="font-sans text-gray-600 text-sm mb-4 flex-grow">
+              Lemon Iced Tea (Trà Chanh) — 49k.
+              Peach Iced Tea (Trà Đào) — 59k.
+              Lychee Iced Tea (Trà Vải) — 59k.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <span class="font-sans font-bold text-xl text-retroRed"
+                >từ 49.000đ</span
+              >
+              <button
+                class="w-10 h-10 rounded-full bg-retroBlue text-white flex items-center justify-center hover:bg-blue-800 transition-colors shadow-md"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="swiper-pagination mt-8 relative !bottom-0"></div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 5: CUSTOMER REVIEWS -->
+<section id="reviews" class="py-24 px-6 bg-white gsap-fade-up">
+  <div class="container mx-auto">
+    <div class="text-center mb-16">
+      <span class="section-tag text-darkText">Đánh giá của khách hàng</span>
+      <h2
+        class="font-heading text-4xl md:text-5xl font-bold !leading-normal uppercase text-center text-darkText"
+      >
+        Khách đến vì ảnh đẹp, ở lại vì vibe và dịch vụ
+      </h2>
+    </div>
+
+    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Review 1 -->
+      <div
+        class="review-card bg-retroCream p-8 rounded-3xl border-2 border-gray-100 shadow-sm relative"
+      >
+        <div class="text-retroRed mb-4">
+          <svg
+            class="w-10 h-10 opacity-20 absolute top-6 right-6"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+            />
+          </svg>
+          <div class="flex text-yellow-400 text-lg">★★★★★</div>
+        </div>
+        <p
+          class="font-sans text-gray-700 italic mb-6 leading-relaxed relative z-10"
+        >
+          "Vibe quán cực đỉnh, nhạc bật đúng gu thập niên 90. Burger ngon
+          mọng nước!"
+        </p>
+        <div class="font-heading font-bold text-retroBlue text-xl">
+          - Tuấn Anh
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div
+        class="review-card bg-retroCream p-8 rounded-3xl border-2 border-gray-100 shadow-sm relative"
+      >
+        <div class="text-retroRed mb-4">
+          <svg
+            class="w-10 h-10 opacity-20 absolute top-6 right-6"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+            />
+          </svg>
+          <div class="flex text-yellow-400 text-lg">★★★★★</div>
+        </div>
+        <p
+          class="font-sans text-gray-700 italic mb-6 leading-relaxed relative z-10"
+        >
+          "Góc nào check-in cũng đẹp, đặc biệt là buổi tối lên đèn neon. Sẽ
+          quay lại."
+        </p>
+        <div class="font-heading font-bold text-retroBlue text-xl">
+          - Mai Nguyễn
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div
+        class="review-card bg-retroCream p-8 rounded-3xl border-2 border-gray-100 shadow-sm relative"
+      >
+        <div class="text-retroRed mb-4">
+          <svg
+            class="w-10 h-10 opacity-20 absolute top-6 right-6"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+            />
+          </svg>
+          <div class="flex text-yellow-400 text-lg">★★★★★</div>
+        </div>
+        <p
+          class="font-sans text-gray-700 italic mb-6 leading-relaxed relative z-10"
+        >
+          "Steak làm rất chuẩn độ medium rare, giá cả hợp lý cho khu vực The
+          Global City."
+        </p>
+        <div class="font-heading font-bold text-retroBlue text-xl">
+          - Hoàng Nam
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 6: LOCATION -->
+<section id="location" class="py-24 px-6 bg-checkered gsap-fade-up">
+  <div
+    class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+  >
+    <!-- Info -->
+    <div
+      class="bg-white px-10 py-16 rounded-3xl shadow-lg border-2 border-retroRed"
+    >
+      <span class="section-tag text-retroBlue">Thông tin &amp; bản đồ</span>
+      <h2
+        class="font-heading text-4xl md:text-5xl font-bold !leading-normal uppercase text-retroBlue mb-8"
+      >
+        Ghé Daddy Cool ngay hôm nay
+      </h2>
+
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div
+            class="w-12 h-12 bg-retroRed/10 rounded-full flex items-center justify-center shrink-0"
+          >
+            <svg
+              class="w-6 h-6 text-retroRed"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              ></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <h4
+              class="font-heading font-bold !leading-normal text-xl text-darkText mb-1"
+            >
+              Địa Chỉ
+            </h4>
+            <p class="font-sans text-gray-600">
+              Khu đô thị The Global City, TP. Thủ Đức, TP.HCM
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div
+            class="w-12 h-12 bg-retroRed/10 rounded-full flex items-center justify-center shrink-0"
+          >
+            <svg
+              class="w-6 h-6 text-retroRed"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <h4
+              class="font-heading font-bold !leading-normal text-xl text-darkText mb-1"
+            >
+              Hotline
+            </h4>
+            <p class="font-sans text-gray-600 font-bold">
+              <a href="tel:0357612490">0357 612 490</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div
+            class="w-12 h-12 bg-retroRed/10 rounded-full flex items-center justify-center shrink-0"
+          >
+            <svg
+              class="w-6 h-6 text-retroRed"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <h4
+              class="font-heading font-bold !leading-normal text-xl text-darkText mb-1"
+            >
+              Open Hours
+            </h4>
+            <p class="font-sans text-gray-600">
+              10:00 - 22:00 (Thứ 2 - Chủ Nhật)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Iframe -->
+    <div
+      class="h-[500px] w-full bg-gray-200 rounded-3xl overflow-hidden shadow-xl border-4 border-white"
+    >
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.2430376241774!2d106.77218200000002!3d10.798434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175270005c57941%3A0x3636aa43e59bd255!2sDaddy%20Cool!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+        width="100%"
+        height="100%"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      >
+      </iframe>
+    </div>
+  </div>
+</section>
+<!-- SECTION 7: BOTTOM CTA -->
+<section
+  class="py-24 px-6 bg-retroBlue text-white text-center relative overflow-hidden noise-overlay gsap-fade-up"
+>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <h2
+      class="font-heading text-4xl md:text-5xl font-bold !leading-normal uppercase tracking-wide text-glow-blue"
+    >
+      Sẵn Sàng Bùng Nổ Vị Giác Chưa?
+    </h2>
+    <p class="font-sans text-xl text-blue-100 font-medium">
+      Ghé quán ngay hôm nay để thưởng thức bữa tiệc của thị giác và vị giác.
+      Khởi động động cơ và tới thẳng Daddy Cool!
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+      <a
+        href="https://maps.app.goo.gl/Ljcvjt8u2MAPy4m76"
+        class="inline-flex justify-center items-center px-8 py-4 rounded-full bg-retroRed text-white font-semibold text-lg hover:bg-red-700 transition-colors shadow-retro"
+      >
+        Chỉ Đường Ngay
+      </a>
+      <a
+        href="tel:0357612490"
+        class="inline-flex justify-center items-center px-8 py-4 rounded-full bg-transparent text-white border-2 border-white font-semibold text-lg hover:bg-white hover:text-retroBlue transition-colors"
+      >
+        Liên Hệ Hotline
+      </a>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-4 px-6">
+  <div
+    class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+  >
+    <div class="flex gap-8 items-center">
+      <a href="#" class="flex items-center">
+        <img
+          src="images/daddycool_logo.png"
+          alt="Daddy Cool"
+          class="h-10 w-auto object-contain"
+          loading="lazy"
+        />
+      </a>
+
+      <div class="flex gap-6">
+        <!-- Facebook Icon -->
+        <a
+          href="https://www.facebook.com/daddycoolvn/"
+          class="text-gray-400 hover:text-white transition-colors"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+            />
+          </svg>
+        </a>
+        <!-- Instagram Icon -->
+        <a
+          href="https://www.instagram.com/daddycool.vn"
+          class="text-gray-400 hover:text-white transition-colors"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+            />
+          </svg>
+        </a>
+        <!-- TikTok Icon -->
+        <a
+          href="https://www.tiktok.com/@daddycool.diner"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gray-400 hover:text-white transition-colors"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.93a8.16 8.16 0 0 0 4.78 1.52V7.01a4.85 4.85 0 0 1-1.01-.32z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <p class="font-sans text-gray-500 text-sm">
+      Copyright &copy; 2026 Daddy Cool. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
